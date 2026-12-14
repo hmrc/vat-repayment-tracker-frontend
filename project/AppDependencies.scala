@@ -2,8 +2,8 @@ import sbt.*
 
 object AppDependencies {
 
-  val bootstrapVersion = "10.8.0"
-  val enumeratumVersion = "1.9.8"
+  val bootstrapVersion = "10.10.0"
+  val enumeratumVersion = "1.9.9"
 
   val compile: Seq[ModuleID] = Seq(
     // FORMAT: OFF

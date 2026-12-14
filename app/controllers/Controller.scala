@@ -88,7 +88,6 @@ class Controller @Inject() (
         yield showResultsFormatter.computeViewClassic(vrnNonMtd, calendarData, designatoryDetails)
 
       case TypedVrn.MtdVrn(vrnMtd) =>
-        logger.debug("Received a MTD VRN")
         for
           customerData     <- paymentsOrchestratorConnector.getCustomerData(vrnMtd)
           repaymentDetails <- paymentsOrchestratorConnector.getRepaymentsDetails(vrnMtd)

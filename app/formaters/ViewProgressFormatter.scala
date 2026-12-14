@@ -76,7 +76,9 @@ class ViewProgressFormatter @Inject() (
         addressDetails,
         bankDetails,
         returnDebitChargeExists,
-        transactionForPeriodKey
+        transactionForPeriodKey,
+        customerData.exists(_.inFlightInformation.exists(_.changeIndicators.exists(_.bankDetails.contains(true)))),
+        customerData.exists(_.inFlightInformation.exists(_.changeIndicators.exists(_.PPOBDetails.contains(true))))
       )
     )
 
@@ -118,7 +120,9 @@ class ViewProgressFormatter @Inject() (
     addressDetails:           Option[String],
     bankDetailsOption:        Option[BankDetails],
     returnDebitChargeExists:  Boolean,
-    transaction:              Option[Transaction]
+    transaction:              Option[Transaction],
+    hasInflightBankDetails:   Boolean,
+    hasInflightAddress:       Boolean
   )(using Messages): NonEmptyList[WhatsHappendSoFar] =
 
     // If a row is now complete because the call to 1166 brings back data , we want to show the completed row and the non completed row.
@@ -128,7 +132,16 @@ class ViewProgressFormatter @Inject() (
         .addMissingStatus(vrd)
         .sortBy: (s: VrtRepaymentDetailData) =>
           (s.repaymentDetailsData.sorted, s.repaymentDetailsData.lastUpdateReceivedDate)
-        .map(m => computeWhatsHappenedSoFar(estRepaymentDate, m, bankDetailsExist, bankDetailsOption))
+        .map(m =>
+          computeWhatsHappenedSoFar(
+            estRepaymentDate,
+            m,
+            bankDetailsExist,
+            bankDetailsOption,
+            hasInflightBankDetails,
+            hasInflightAddress
+          )
+        )
 
     val (completedCreditRows, completedDebitRows): (List[WhatsHappendSoFar], List[WhatsHappendSoFar]) =
       desFormatter.getClearingDate(transaction) match
@@ -166,7 +179,9 @@ class ViewProgressFormatter @Inject() (
     estRepaymentDate:       LocalDate,
     vrtRepaymentDetailData: VrtRepaymentDetailData,
     bankDetailsExist:       Boolean,
-    bankDetailsOption:      Option[BankDetails]
+    bankDetailsOption:      Option[BankDetails],
+    hasInflightBankDetails: Boolean,
+    hasInflightAddress:     Boolean
   )(using Messages): WhatsHappendSoFar =
     vrtRepaymentDetailData.repaymentDetailsData.riskingStatus match
 
@@ -247,7 +262,8 @@ class ViewProgressFormatter @Inject() (
             bankDetailsOption match
               case Some(_) =>
                 Messages(
-                  "view_progress_formatter.claimed_vat_repayment_of",
+                  if (hasInflightBankDetails) "view_progress_formatter.claimed_vat_repayment_of.with_inflight_bank"
+                  else "view_progress_formatter.claimed_vat_repayment_of",
                   CommonFormatter.formatAmount(vrtRepaymentDetailData.repaymentDetailsData.originalPostingAmount),
                   CommonFormatter.formatAmount(vrtRepaymentDetailData.repaymentDetailsData.vatToPay_BOX5),
                   viewConfig.viewVatAccount
@@ -255,7 +271,9 @@ class ViewProgressFormatter @Inject() (
               case None    => throw new RuntimeException("No Bank details")
           else
             Messages(
-              "view_progress_formatter.claimed_vat_repayment_post",
+              if (hasInflightBankDetails) "view_progress_formatter.claimed_vat_repayment_post.with_inflight_bank"
+              else if (hasInflightAddress) "view_progress_formatter.claimed_vat_repayment_post.with_inflight_address"
+              else "view_progress_formatter.claimed_vat_repayment_post",
               CommonFormatter.formatAmount(vrtRepaymentDetailData.repaymentDetailsData.originalPostingAmount),
               CommonFormatter.formatAmount(vrtRepaymentDetailData.repaymentDetailsData.vatToPay_BOX5),
               viewConfig.viewVatAccount
@@ -288,8 +306,23 @@ class ViewProgressFormatter @Inject() (
           vrtRepaymentDetailData.repaymentDetailsData.lastUpdateReceivedDate
             .getOrElse(vrtRepaymentDetailData.repaymentDetailsData.returnCreationDate),
           Messages("view_progress_formatter.repayment_approved"),
-          if bankDetailsExist then Messages("view_progress_formatter.send_repayment_bank_account")
-          else Messages("view_progress_formatter.send_cheque_to_business_address", viewConfig.viewVatAccount),
+          if (bankDetailsExist) {
+            if (hasInflightBankDetails)
+              Messages("view_progress_formatter.send_repayment_bank_account.with_inflight_bank")
+            else Messages("view_progress_formatter.send_repayment_bank_account")
+          } else {
+            if (hasInflightBankDetails)
+              Messages(
+                "view_progress_formatter.send_cheque_to_business_address.with_inflight_bank",
+                viewConfig.viewVatAccount
+              )
+            else if (hasInflightAddress)
+              Messages(
+                "view_progress_formatter.send_cheque_to_business_address.with_inflight_address",
+                viewConfig.viewVatAccount
+              )
+            else Messages("view_progress_formatter.send_cheque_to_business_address", viewConfig.viewVatAccount)
+          },
           Messages("view_progress_formatter.amount_we_pay_you"),
           Messages("view_progress_formatter.your_repayment_approved")
         )

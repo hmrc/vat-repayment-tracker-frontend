@@ -59,7 +59,7 @@ repayment_details.sort_code = Sort code:
 repayment_details.account_number = Account number:
 repayment_details.manage_repayment = Manage your repayment bank account
 repayment_details.repayment_details = Your repayment details
-repayment_details.send_cheque = We''ll send your cheque to:
+repayment_details.send_cheque = We’ll send your cheque to:
 repayment_details.update_business_address = Update your business address
 
 repayment_details.add_bank_details.title = Add your bank account for future repayments
@@ -205,18 +205,19 @@ view_progress_formatter.we_received_your_return = We received your return and ar
 view_progress_formatter.amount_you_claimed = Amount you claimed
 view_progress_formatter.repayment_being_processed = Your repayment is being processed
 view_progress_formatter.estimated_repayment_date_passed = Estimated repayment date has passed
-view_progress_formatter.do_not_need_anything = You do not need to do anything right now. We are working on repaying you as soon as possible. We''ll contact you with any further information about the delay.
+view_progress_formatter.do_not_need_anything = You do not need to do anything right now. We are working on repaying you as soon as possible. We’ll contact you with any further information about the delay.
 view_progress_formatter.repayment_delayed = Your repayment is delayed
 view_progress_formatter.sending_for_further_checks = Sending for further checks
 view_progress_formatter.making_sure_right_amount = We are making sure we pay you the right amount. You do not need to do anything, but we may contact you if we need any further information.
 view_progress_formatter.repayment_amount_changed = Repayment amount changed
-view_progress_formatter.amount_we_pay_you = Amount we''ll pay you
+view_progress_formatter.amount_we_pay_you = Amount we’ll pay you
 view_progress_formatter.repayment_has_been_approved = Your repayment has been approved
 view_progress_formatter.now_owe_hmrc = You now owe HMRC
 view_progress_formatter.amount_to_pay = Amount to pay
 view_progress_formatter.need_to_make_vat_payment = You need to make a VAT payment
 view_progress_formatter.repayment_approved = Repayment approved
 view_progress_formatter.send_repayment_bank_account = This will reach your repayment bank account in 3 workings days.
+view_progress_formatter.send_repayment_bank_account.with_inflight_bank = This will reach your repayment bank account in 3 workings days. If you recently changed your bank details, we may send the repayment to your previous bank account instead.
 view_progress_formatter.your_repayment_approved = Your repayment has been approved
 view_progress_formatter.cannot_process_your_repayment = We cannot process your repayment until you submit your VAT return for the last accounting period.<br /><br /><a class="govuk-link" href="https://www.gov.uk/vat-returns/send-your-return">Submit your return</a>
 view_progress_formatter.must_submit_latest_vat_return = You must submit your latest VAT return
@@ -231,9 +232,14 @@ view_progress_formatter.received_your_vat_payment = We received your VAT payment
 view_progress_formatter.amount_you_paid = Amount you paid
 view_progress_formatter.repayment_complete_bank_details = We sent a payment of £{3} to your repayment bank account:</p><p class="govuk-body">Name: {0}</p><p class="govuk-body">Account number: {1}</p><p class="govuk-body">Sort code: {2}.
 view_progress_formatter.repayment_complete_bank_details_adjusted = We sent an adjusted payment of £{3} to your repayment bank account:</p><p class="govuk-body">Name: {0}</p><p class="govuk-body">Account number: {1}</p><p class="govuk-body">Sort code: {2}.
-view_progress_formatter.send_cheque_to_business_address = We will send a cheque to your business address. This will reach you in 5 to 6 working days. We sent you a letter explaining why we changed your amount.  </p><p class="govuk-body">If you do not receive a letter in the next few days, check your <a class="govuk-link" href={0}>VAT payments history</a>.
+view_progress_formatter.send_cheque_to_business_address = We will send a cheque to your business address. This will reach you in 5 to 6 working days. We sent you a letter explaining why we changed your amount.</p><p class="govuk-body">If you do not receive a letter in the next few days, check your <a class="govuk-link" href={0}>VAT payments history</a>.
+view_progress_formatter.send_cheque_to_business_address.with_inflight_bank = We will send a cheque to your business address. This will reach you in 5 to 6 working days. If you recently added your bank details, we may send the repayment to your bank account or send a cheque to your business address. We sent you a letter explaining why we changed your amount.</p><p class="govuk-body">If you do not receive a letter in the next few days, check your <a class="govuk-link" href={0}>VAT payments history</a>.
+view_progress_formatter.send_cheque_to_business_address.with_inflight_address = We will send a cheque to your business address. This will reach you in 5 to 6 working days. If you recently changed your business address, we may send a cheque to your previous business address. We sent you a letter explaining why we changed your amount.</p><p class="govuk-body">If you do not receive a letter in the next few days, check your <a class="govuk-link" href={0}>VAT payments history</a>.
 view_progress_formatter.claimed_vat_repayment_post = You claimed £{0}. We calculated this amount was incorrect so we will repay you £{1}. We will send a cheque to your business address. This will reach you in 5 to 6 working days. We sent you a letter explaining why we changed your amount. </p><p class="govuk-body">If you do not receive a letter in the next 7 days, check your <a href={2}>VAT payments history</a>.
+view_progress_formatter.claimed_vat_repayment_post.with_inflight_bank = You claimed £{0}. We calculated this amount was incorrect so we will repay you £{1}. We will send a cheque to your business address. This will reach you in 5 to 6 working days. If you recently added your bank details, we may send the repayment to your bank account or send a cheque to your business address. We sent you a letter explaining why we changed your amount. </p><p class="govuk-body">If you do not receive a letter in the next 7 days, check your <a href={2}>VAT payments history</a>.
+view_progress_formatter.claimed_vat_repayment_post.with_inflight_address = You claimed £{0}. We calculated this amount was incorrect so we will repay you £{1}. We will send a cheque to your business address. This will reach you in 5 to 6 working days. If you recently changed your business address, we may send a cheque to your previous business address. We sent you a letter explaining why we changed your amount. </p><p class="govuk-body">If you do not receive a letter in the next 7 days, check your <a href={2}>VAT payments history</a>.
 view_progress_formatter.claimed_vat_repayment_of = You claimed £{0}. We calculated this amount was incorrect so we will repay you £{1}.  This will reach your repayment bank account in 3 working days.  We sent you a letter explaining why we changed your amount. </p><p class="govuk-body">If you do not receive a letter in the next 7 days, check your <a class="govuk-link" href={2}>VAT payments history</a>.
+view_progress_formatter.claimed_vat_repayment_of.with_inflight_bank = You claimed £{0}. We calculated this amount was incorrect so we will repay you £{1}.  This will reach your repayment bank account in 3 working days. If you recently changed your bank details, we may send the repayment to your previous bank account instead. We sent you a letter explaining why we changed your amount. </p><p class="govuk-body">If you do not receive a letter in the next 7 days, check your <a class="govuk-link" href={2}>VAT payments history</a>.
 view_progress_formatter.calculated_original_amount_claimed = We calculated that the original amount of £{0} you claimed was incorrect. You now owe HMRC £{1}. We sent you a letter with the reason for this change.
 
 vrt_vat_registration_cancelled.title = Call us to track your VAT repayments

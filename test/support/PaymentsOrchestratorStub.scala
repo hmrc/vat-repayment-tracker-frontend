@@ -95,13 +95,18 @@ object PaymentsOrchestratorStub extends TestHelper:
         )
     )
 
-  def customerDataOkWithBankDetails(vrn: Vrn, partial: Boolean = false): StubMapping =
+  def customerDataOkWithBankDetails(
+    vrn:                 Vrn,
+    partial:             Boolean = false,
+    inflightBankDetails: Boolean = false,
+    inflightAddress:     Boolean = false
+  ): StubMapping =
     stubFor(
       get(urlEqualTo(s"""/payments-orchestrator/des/customer-data/vrn/${vrn.value}"""))
         .willReturn(
           aResponse()
             .withStatus(200)
-            .withBody(DesData.customerDataOk(partial).toString())
+            .withBody(DesData.customerDataOk(partial, inflightBankDetails, inflightAddress).toString())
         )
     )
 
@@ -135,13 +140,17 @@ object PaymentsOrchestratorStub extends TestHelper:
         )
     )
 
-  def customerDataOkWithoutBankDetails(vrn: Vrn): StubMapping =
+  def customerDataOkWithoutBankDetails(
+    vrn:                 Vrn,
+    inflightBankDetails: Boolean = false,
+    inflightAddress:     Boolean = false
+  ): StubMapping =
     stubFor(
       get(urlEqualTo(s"""/payments-orchestrator/des/customer-data/vrn/${vrn.value}"""))
         .willReturn(
           aResponse()
             .withStatus(200)
-            .withBody(DesData.customerDataOkWithoutBankDetails.toString())
+            .withBody(DesData.customerDataOkWithoutBankDetails(inflightBankDetails, inflightAddress).toString())
         )
     )
 

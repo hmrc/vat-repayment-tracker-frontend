@@ -580,7 +580,11 @@ object DesData:
        """.stripMargin)
 
   // language=JSON
-  def customerDataOk(isPartial: Boolean = false): JsValue = Json.parse(s"""
+  def customerDataOk(
+    isPartial:           Boolean = false,
+    inflightBankDetails: Boolean = false,
+    inflightAddress:     Boolean = false
+  ): JsValue = Json.parse(s"""
      {
          "approvedInformation": {
              "customerDetails": {
@@ -642,22 +646,36 @@ object DesData:
          "inFlightInformation": {
              "changeIndicators": {
                  "organisationDetails": false,
-                 "PPOBDetails": false,
+                 "PPOBDetails": $inflightAddress,
                  "correspondenceContactDetails": false,
-                 "bankDetails": false,
+                 "bankDetails": $inflightBankDetails,
                  "returnPeriod": false,
                  "flatRateScheme": false,
                  "businessActivities": false,
                  "deregister": false,
                  "effectiveDateOfRegistration": false,
                  "mandationStatus": true
-             }
+             },
+             "inFlightChanges": {
+               "bankDetails": {
+                 "formInformation": {
+                   "formBundle": "1234567890",
+                   "dateReceived": "2018-11-18"
+                 },
+                 "accountHolderName": "Another Account",
+                 "bankAccountNumber": "11112222",
+                 "sortCode": "119900"
+               }
+            }
          }
      }
        """.stripMargin)
 
   // language=JSON
-  val customerDataOkWithoutBankDetails: JsValue = Json.parse(s"""
+  def customerDataOkWithoutBankDetails(
+    inflightBankDetails: Boolean = false,
+    inflightAddress:     Boolean = false
+  ): JsValue = Json.parse(s"""
      {
          "approvedInformation": {
              "customerDetails": {
@@ -713,9 +731,9 @@ object DesData:
          "inFlightInformation": {
              "changeIndicators": {
                  "organisationDetails": false,
-                 "PPOBDetails": false,
+                 "PPOBDetails": $inflightAddress,
                  "correspondenceContactDetails": false,
-                 "bankDetails": false,
+                 "bankDetails": $inflightBankDetails,
                  "returnPeriod": false,
                  "flatRateScheme": false,
                  "businessActivities": false,
