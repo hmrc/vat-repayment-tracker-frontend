@@ -9,7 +9,7 @@ ThisBuild / libraryDependencySchemes += "org.scala-lang.modules" %% "scala-xml" 
 addSbtPlugin("org.playframework"  % "sbt-plugin"             % "3.0.12")
 addSbtPlugin("uk.gov.hmrc"        % "sbt-distributables"     % "2.6.0")
 addSbtPlugin("org.scalameta"      % "sbt-scalafmt"           % "2.4.0")
-addSbtPlugin("uk.gov.hmrc"        % "sbt-auto-build"         % "3.24.0")
+addSbtPlugin("uk.gov.hmrc"        % "sbt-auto-build"         % "4.0.0")
 addSbtPlugin("org.scoverage"      % "sbt-scoverage"          % "2.4.2")
 addSbtPlugin("org.wartremover"    % "sbt-wartremover"        % "3.4.1")
 addSbtPlugin("uk.gov.hmrc"        % "sbt-sass-compiler"      % "0.13.0")
