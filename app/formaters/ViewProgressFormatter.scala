@@ -126,7 +126,6 @@ class ViewProgressFormatter @Inject() (
   )(using Messages): NonEmptyList[WhatsHappendSoFar] =
 
     // If a row is now complete because the call to 1166 brings back data , we want to show the completed row and the non completed row.
-
     val nonCompleteRows: NonEmptyList[WhatsHappendSoFar] =
       desFormatter
         .addMissingStatus(vrd)
@@ -144,11 +143,11 @@ class ViewProgressFormatter @Inject() (
         )
 
     val (completedCreditRows, completedDebitRows): (List[WhatsHappendSoFar], List[WhatsHappendSoFar]) =
-      desFormatter.getClearingDate(transaction) match
-        case None =>
+      desFormatter.getClearingDateWithOutgoingPaymentMethod(transaction) match
+        case (None, _) =>
           List.empty -> List.empty
 
-        case Some(clearingDate) =>
+        case (Some(clearingDate), outgoingPaymentMethod) =>
           val creditRows =
             if returnCreditChargeExists then
               vrd
@@ -160,7 +159,8 @@ class ViewProgressFormatter @Inject() (
                     bankDetailsExist,
                     addressDetails,
                     bankDetailsOption,
-                    clearingDate
+                    clearingDate,
+                    outgoingPaymentMethod
                   )
             else List.empty
 
@@ -342,17 +342,22 @@ class ViewProgressFormatter @Inject() (
     bankDetailsExist:       Boolean,
     addressDetails:         Option[String],
     bankDetailsOption:      Option[BankDetails],
-    clearingDate:           LocalDate
-  )(using Messages): WhatsHappendSoFar =
-    vrtRepaymentDetailData.repaymentDetailsData.riskingStatus match
+    clearingDate:           LocalDate,
+    outgoingPaymentMethod:  Option[String]
+  )(using Messages): WhatsHappendSoFar = {
+    val outgoingByBank =
+      if (outgoingPaymentMethod.map(_.toLowerCase).exists(_.contains("bacs"))) Some(true)
+      else if (outgoingPaymentMethod.map(_.toLowerCase).exists(_.contains("payable order"))) Some(false)
+      else None
 
+    vrtRepaymentDetailData.repaymentDetailsData.riskingStatus match
       case REPAYMENT_ADJUSTED =>
         // id:7
         WhatsHappendSoFar(
           REPAYMENT_ADJUSTED,
           clearingDate,
           Messages("view_progress_formatter.repayment_complete"),
-          if (bankDetailsExist) {
+          if (outgoingByBank.getOrElse(bankDetailsExist)) {
             bankDetailsOption match {
               case Some(bankDetails) =>
                 Messages(
@@ -382,7 +387,7 @@ class ViewProgressFormatter @Inject() (
           REPAYMENT_APPROVED,
           clearingDate,
           Messages("view_progress_formatter.repayment_complete"),
-          if bankDetailsExist then
+          if outgoingByBank.getOrElse(bankDetailsExist) then
             bankDetailsOption match
               case Some(bankDetails) =>
                 Messages(
@@ -406,6 +411,7 @@ class ViewProgressFormatter @Inject() (
         )
       case status             =>
         throw new RuntimeException(s"Illegal state reached: building completed repayment view for $status")
+  }
 
   private def computeWhatsHappenedSoFarCompleteDebitCharge(
     vrtRepaymentDetailData: VrtRepaymentDetailData,

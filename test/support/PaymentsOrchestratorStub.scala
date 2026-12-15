@@ -45,13 +45,17 @@ object PaymentsOrchestratorStub extends TestHelper:
         )
     )
 
-  def financialsOkCredit(vrn: Vrn, periodKeys: Seq[String] = Seq("18AG")): StubMapping =
+  def financialsOkCredit(
+    vrn:                   Vrn,
+    periodKeys:            Seq[String] = Seq("18AG"),
+    outgoingPaymentMethod: Option[String] = None
+  ): StubMapping =
     stubFor(
       get(urlEqualTo(s"""/payments-orchestrator/des/financial-data/vrn/${vrn.value}"""))
         .willReturn(
           aResponse()
             .withStatus(200)
-            .withBody(DesData.financialDataSingleCredit(vrn, periodKeys).toString())
+            .withBody(DesData.financialDataSingleCredit(vrn, periodKeys, outgoingPaymentMethod).toString())
         )
     )
 

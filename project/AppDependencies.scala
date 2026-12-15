@@ -21,7 +21,7 @@ object AppDependencies {
     "org.scalatest"          %% "scalatest"              % "3.2.20",
     "org.jsoup"              % "jsoup"                   % "1.24.1",
     "org.scalatestplus.play" %% "scalatestplus-play"     % "7.0.2",
-    "org.wiremock"           % "wiremock-standalone"     % "3.13.2"
+    "org.wiremock"           % "wiremock-standalone"     % "3.13.3"
     // FORMAT: ON
   ).map(_ % Test)
 

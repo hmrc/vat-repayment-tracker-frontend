@@ -53,9 +53,9 @@ object DesData:
   private val inFlightChanges: InFlightChanges         = InFlightChanges(Some(inFlightBankDetails))
   private val inFlightInformation: InFlightInformation =
     InFlightInformation(Some(changeIndicators), Some(inFlightChanges))
-  private val items: Seq[Item]                         = Seq(Item(Some(LocalDate.parse("2001-01-01"))))
+  private val items: Seq[Item]                         = Seq(Item(Some(LocalDate.parse("2001-01-01")), Some("BACS Payment out")))
   private val transaction: Transaction                 = Transaction("VAT Return Credit Charge", Option("18AC"), Option(items))
-  private val itemsNoClearingDate: Seq[Item]           = Seq(Item(None))
+  private val itemsNoClearingDate: Seq[Item]           = Seq(Item(None, None))
   private val transactionNoClearingDate: Transaction   =
     Transaction("VAT Return Credit Charge", Option("18AC"), Option(itemsNoClearingDate))
 
@@ -457,7 +457,8 @@ object DesData:
                 "periodKey":"18AC",
                 "items": [
                   {
-                    "clearingDate":"2001-01-01"
+                    "clearingDate":"2001-01-01",
+                    "outgoingPaymentMethod": "BACS Payment out"
                   }
                 ]
              }
@@ -1398,7 +1399,11 @@ object DesData:
       ]""".stripMargin
     )
 
-  def financialDataSingleCredit(vrn: Vrn, periodKeys: Seq[String] = Seq("18AG")): JsValue =
+  def financialDataSingleCredit(
+    vrn:                   Vrn,
+    periodKeys:            Seq[String] = Seq("18AG"),
+    outgoingPaymentMethod: Option[String]
+  ): JsValue =
     val financialTransactions = periodKeys.map: period =>
       // language=JSON
       s"""{
@@ -1423,6 +1428,7 @@ object DesData:
         |  "outstandingAmount": 6.56,
         |  "items": [
         |      {
+        |          ${outgoingPaymentMethod.map(m => s""" "outgoingPaymentMethod": "$m", """).getOrElse("")}
         |          "subItem": "000",
         |          "dueDate": "2018-08-24",
         |          "amount": 6.56,
@@ -1511,13 +1517,15 @@ object DesData:
                            "subItem": "000",
                            "dueDate": "2018-08-24",
                            "amount": 6.56,
-                           "clearingDate": "2018-03-01"
+                           "clearingDate": "2018-03-01",
+                           "outgoingPaymentMethod": "BACS Payment out"
                        },
                        {
                            "subItem": "001",
                            "dueDate": "2018-08-24",
                            "amount": 6.56,
-                           "clearingDate": "2018-03-03"
+                           "clearingDate": "2018-03-03",
+                           "outgoingPaymentMethod": "BACS Payment out"
                        }
                    ]
                }
@@ -1589,7 +1597,8 @@ object DesData:
         |          "subItem": "000",
         |          "dueDate": "2018-08-24",
         |          "amount": 6.56,
-        |          "clearingDate": "2018-03-01"
+        |          "clearingDate": "2018-03-01",
+        |          "outgoingPaymentMethod": "BACS Payment out"
         |      }
         |  ]
         |}""".stripMargin
