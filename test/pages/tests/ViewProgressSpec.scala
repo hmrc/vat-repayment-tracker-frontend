@@ -466,9 +466,7 @@ class ViewProgressSpec extends BrowserSpec:
         formattedTodayString,
         List(
           "We will send a cheque to your business address. This will reach you in 5 to 6 working days. " +
-            "If you recently added your bank details, we may send the repayment to your bank account or send a cheque to your business address. " +
-            "We sent you a letter explaining why we changed your amount.",
-          "If you do not receive a letter in the next few days, check your VAT payments history."
+            "If you recently added your bank details, we may send the repayment to your bank account or send a cheque to your business address."
         )
       ),
       ProgressTimelineItem(
@@ -505,9 +503,7 @@ class ViewProgressSpec extends BrowserSpec:
         formattedTodayString,
         List(
           "We will send a cheque to your business address. This will reach you in 5 to 6 working days. " +
-            "If you recently changed your business address, we may send a cheque to your previous business address. " +
-            "We sent you a letter explaining why we changed your amount.",
-          "If you do not receive a letter in the next few days, check your VAT payments history."
+            "If you recently changed your business address, we may send a cheque to your previous business address."
         )
       ),
       ProgressTimelineItem(
@@ -542,9 +538,7 @@ class ViewProgressSpec extends BrowserSpec:
         "Repayment approved",
         formattedTodayString,
         List(
-          "We will send a cheque to your business address. This will reach you in 5 to 6 working days. " +
-            "We sent you a letter explaining why we changed your amount.",
-          "If you do not receive a letter in the next few days, check your VAT payments history."
+          "We will send a cheque to your business address. This will reach you in 5 to 6 working days."
         )
       ),
       ProgressTimelineItem(
@@ -668,7 +662,7 @@ class ViewProgressSpec extends BrowserSpec:
         "01 Mar 2018",
         List(
           "We sent you an adjusted payment of £6.56 as a cheque to",
-          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER\n."
+          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER."
         )
       ),
       ProgressTimelineItem(
@@ -785,7 +779,7 @@ class ViewProgressSpec extends BrowserSpec:
         "01 Mar 2018",
         List(
           "We sent you an adjusted payment of £6.56 as a cheque to",
-          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER\n."
+          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER."
         )
       ),
       ProgressTimelineItem(
@@ -1007,7 +1001,7 @@ class ViewProgressSpec extends BrowserSpec:
         "01 Mar 2018",
         List(
           "We sent a payment of £5.56 as a cheque to",
-          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER\n."
+          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER."
         )
       ),
       ProgressTimelineItem(
@@ -1048,16 +1042,14 @@ class ViewProgressSpec extends BrowserSpec:
         "01 Mar 2018",
         List(
           "We sent a payment of £5.56 as a cheque to",
-          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER\n."
+          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER."
         )
       ),
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
         List(
-          "We will send a cheque to your business address. This will reach you in 5 to 6 working days. We sent you a " +
-            "letter explaining why we changed your amount.",
-          "If you do not receive a letter in the next few days, check your VAT payments history."
+          "We will send a cheque to your business address. This will reach you in 5 to 6 working days."
         )
       ),
       ProgressTimelineItem(
