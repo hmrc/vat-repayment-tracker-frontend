@@ -27,21 +27,22 @@ class AddressFormatter @Inject() (countriesService: CountriesService):
   val lineReturn = "<br>"
 
   def getFormattedAddressMtd(address: Address): String =
+    val countryName: Option[String] = address.countryCode.flatMap(code =>
+      if (code == "GB" || code == "GBR") None else Some(countriesService.getCountryName(code))
+    )
 
-    val countryName: String = address.countryCode match
-      case Some(code) => if (code == "GB") "" else if (code == "GBR") "" else countriesService.getCountryName(code)
-      case None       => ""
-
-    address.line1.fold("")(_ + lineReturn) +
-      address.line2.fold("")(_ + lineReturn) +
-      address.line3.fold("")(_ + lineReturn) +
-      address.line4.fold("")(_ + lineReturn) +
-      address.postCode.fold("")(_ + lineReturn) + countryName
+    Seq(address.line1, address.line2, address.line3, address.line4, address.postCode, countryName)
+      .collect { case Some(s) if s.nonEmpty => s }
+      .mkString(lineReturn)
 
   def getFormattedAddressNonMtd(address: VatDesignatoryDetailsAddress): String =
-    address.addressLine1 + lineReturn +
-      address.addressLine2.fold("")(_ + lineReturn) +
-      address.addressLine3.fold("")(_ + lineReturn) +
-      address.addressLine4.fold("")(_ + lineReturn) +
-      address.addressLine5.fold("")(_ + lineReturn) +
-      address.postcode
+    Seq(
+      Some(address.addressLine1),
+      address.addressLine2,
+      address.addressLine3,
+      address.addressLine4,
+      address.addressLine5,
+      Some(address.postcode)
+    )
+      .collect { case Some(s) if s.nonEmpty => s }
+      .mkString(lineReturn)

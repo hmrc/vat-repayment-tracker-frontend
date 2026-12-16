@@ -148,7 +148,7 @@ class ViewProgressSpec extends BrowserSpec:
         "Estimated repayment date has passed",
         _50DaysAgoFormattedString,
         List(
-          "You do not need to do anything right now. We are working on repaying you as soon as possible. We'll contact you with any further information about the delay."
+          "You do not need to do anything right now. We are working on repaying you as soon as possible. We’ll contact you with any further information about the delay."
         )
       ),
       ProgressTimelineItem(
@@ -159,7 +159,7 @@ class ViewProgressSpec extends BrowserSpec:
     )
   }
 
-  "id: 3 , REPAYMENT_ADJUSTED" in {
+  "id: 3 , REPAYMENT_ADJUSTED with bank details, no changes in flight" in {
     setup(rdsp = 2, periodKey = PeriodKey("18AG"), ft = ft_404, status2 = REPAYMENT_ADJUSTED)
     InProgress.clickViewProgress()
     ViewProgress.checkAmount("£6.56")
@@ -179,6 +179,164 @@ class ViewProgressSpec extends BrowserSpec:
         List(
           "You claimed £5.56. We calculated this amount was incorrect so we will repay you £6.56. This will reach your " +
             "repayment bank account in 3 working days. We sent you a letter explaining why we changed your amount.",
+          "If you do not receive a letter in the next 7 days, check your VAT payments history."
+        )
+      ),
+      ProgressTimelineItem(
+        "Checking amount",
+        formattedTodayString,
+        List("We received your return and are now checking the repayment amount we owe you.")
+      )
+    )
+  }
+
+  "id: 3a , REPAYMENT_ADJUSTED with bank details, bank details change in flight" in {
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_404,
+      status2 = REPAYMENT_ADJUSTED,
+      inflightBankDetails = true
+    )
+    InProgress.clickViewProgress()
+    ViewProgress.checkAmount("£6.56")
+
+    ViewProgress.checkEstimatedRepaymentDateNotPresent
+    ViewProgress.checkStatusExists(List(REPAYMENT_ADJUSTED, INITIAL))
+    ViewProgress.checkStatusNotPresent(List(CLAIM_QUERIED, SENT_FOR_RISKING, ADJUSMENT_TO_TAX_DUE, REPAYMENT_APPROVED))
+    ViewProgress.checkStatusNotPresent(List(REPAYMENT_ADJUSTED), completed = true)
+    ViewProgress.checkMainMessage("Your repayment has been approved")
+    ViewProgress.payUrl(expectedValue = false)
+    ViewProgress.historyUrl(expectedValue = false)
+    ViewProgress.assertWebchatLinkPresent()
+
+    ViewProgress.getProgressTimelineItems shouldBe List(
+      ProgressTimelineItem(
+        "Repayment amount changed",
+        formattedTodayString,
+        List(
+          "You claimed £5.56. We calculated this amount was incorrect so we will repay you £6.56. This will reach your " +
+            "repayment bank account in 3 working days. If you recently changed your bank details, we may send the repayment to your previous bank account instead. " +
+            "We sent you a letter explaining why we changed your amount.",
+          "If you do not receive a letter in the next 7 days, check your VAT payments history."
+        )
+      ),
+      ProgressTimelineItem(
+        "Checking amount",
+        formattedTodayString,
+        List("We received your return and are now checking the repayment amount we owe you.")
+      )
+    )
+  }
+
+  "id: 3b , REPAYMENT_ADJUSTED without bank details, bank details change in flight" in {
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_404,
+      status2 = REPAYMENT_ADJUSTED,
+      inflightBankDetails = true,
+      useBankDetails = false
+    )
+    InProgress.clickViewProgress()
+    ViewProgress.checkAmount("£6.56")
+
+    ViewProgress.checkEstimatedRepaymentDateNotPresent
+    ViewProgress.checkStatusExists(List(REPAYMENT_ADJUSTED, INITIAL))
+    ViewProgress.checkStatusNotPresent(List(CLAIM_QUERIED, SENT_FOR_RISKING, ADJUSMENT_TO_TAX_DUE, REPAYMENT_APPROVED))
+    ViewProgress.checkStatusNotPresent(List(REPAYMENT_ADJUSTED), completed = true)
+    ViewProgress.checkMainMessage("Your repayment has been approved")
+    ViewProgress.payUrl(expectedValue = false)
+    ViewProgress.historyUrl(expectedValue = false)
+    ViewProgress.assertWebchatLinkPresent()
+
+    ViewProgress.getProgressTimelineItems shouldBe List(
+      ProgressTimelineItem(
+        "Repayment amount changed",
+        formattedTodayString,
+        List(
+          "You claimed £5.56. We calculated this amount was incorrect so we will repay you £6.56. We will send a cheque to your business address. " +
+            "This will reach you in 5 to 6 working days. If you recently added your bank details, we may send the repayment to your bank account or send a cheque to your business address. " +
+            "We sent you a letter explaining why we changed your amount.",
+          "If you do not receive a letter in the next 7 days, check your VAT payments history."
+        )
+      ),
+      ProgressTimelineItem(
+        "Checking amount",
+        formattedTodayString,
+        List("We received your return and are now checking the repayment amount we owe you.")
+      )
+    )
+  }
+
+  "id: 3c , REPAYMENT_ADJUSTED without bank details, address change in flight" in {
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_404,
+      status2 = REPAYMENT_ADJUSTED,
+      inflightAddress = true,
+      useBankDetails = false
+    )
+    InProgress.clickViewProgress()
+    ViewProgress.checkAmount("£6.56")
+
+    ViewProgress.checkEstimatedRepaymentDateNotPresent
+    ViewProgress.checkStatusExists(List(REPAYMENT_ADJUSTED, INITIAL))
+    ViewProgress.checkStatusNotPresent(List(CLAIM_QUERIED, SENT_FOR_RISKING, ADJUSMENT_TO_TAX_DUE, REPAYMENT_APPROVED))
+    ViewProgress.checkStatusNotPresent(List(REPAYMENT_ADJUSTED), completed = true)
+    ViewProgress.checkMainMessage("Your repayment has been approved")
+    ViewProgress.payUrl(expectedValue = false)
+    ViewProgress.historyUrl(expectedValue = false)
+    ViewProgress.assertWebchatLinkPresent()
+
+    ViewProgress.getProgressTimelineItems shouldBe List(
+      ProgressTimelineItem(
+        "Repayment amount changed",
+        formattedTodayString,
+        List(
+          "You claimed £5.56. We calculated this amount was incorrect so we will repay you £6.56. We will send a cheque to your business address. " +
+            "This will reach you in 5 to 6 working days. If you recently changed your business address, we may send a cheque to your previous business address. " +
+            "We sent you a letter explaining why we changed your amount.",
+          "If you do not receive a letter in the next 7 days, check your VAT payments history."
+        )
+      ),
+      ProgressTimelineItem(
+        "Checking amount",
+        formattedTodayString,
+        List("We received your return and are now checking the repayment amount we owe you.")
+      )
+    )
+  }
+
+  "id: 3d , REPAYMENT_ADJUSTED without bank details, no changes in flight" in {
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_404,
+      status2 = REPAYMENT_ADJUSTED,
+      useBankDetails = false
+    )
+    InProgress.clickViewProgress()
+    ViewProgress.checkAmount("£6.56")
+
+    ViewProgress.checkEstimatedRepaymentDateNotPresent
+    ViewProgress.checkStatusExists(List(REPAYMENT_ADJUSTED, INITIAL))
+    ViewProgress.checkStatusNotPresent(List(CLAIM_QUERIED, SENT_FOR_RISKING, ADJUSMENT_TO_TAX_DUE, REPAYMENT_APPROVED))
+    ViewProgress.checkStatusNotPresent(List(REPAYMENT_ADJUSTED), completed = true)
+    ViewProgress.checkMainMessage("Your repayment has been approved")
+    ViewProgress.payUrl(expectedValue = false)
+    ViewProgress.historyUrl(expectedValue = false)
+    ViewProgress.assertWebchatLinkPresent()
+
+    ViewProgress.getProgressTimelineItems shouldBe List(
+      ProgressTimelineItem(
+        "Repayment amount changed",
+        formattedTodayString,
+        List(
+          "You claimed £5.56. We calculated this amount was incorrect so we will repay you £6.56. We will send a cheque to your business address. " +
+            "This will reach you in 5 to 6 working days. " +
+            "We sent you a letter explaining why we changed your amount.",
           "If you do not receive a letter in the next 7 days, check your VAT payments history."
         )
       ),
@@ -220,7 +378,7 @@ class ViewProgressSpec extends BrowserSpec:
     )
   }
 
-  "id: 6, REPAYMENT_APPROVED" in {
+  "id: 6, REPAYMENT_APPROVED with bank details, no changes in flight" in {
     setup(rdsp = 2, periodKey = PeriodKey("18AG"), ft = ft_404, status2 = REPAYMENT_APPROVED)
     InProgress.clickViewProgress()
     ViewProgress.checkAmount("£5.56")
@@ -237,7 +395,151 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
+      ),
+      ProgressTimelineItem(
+        "Checking amount",
+        formattedTodayString,
+        List("We received your return and are now checking the repayment amount we owe you.")
+      )
+    )
+  }
+
+  "id: 6a, REPAYMENT_APPROVED with bank details, bank details change in flight" in {
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_404,
+      status2 = REPAYMENT_APPROVED,
+      inflightBankDetails = true
+    )
+    InProgress.clickViewProgress()
+    ViewProgress.checkAmount("£5.56")
+    ViewProgress.checkEstimatedRepaymentDateNotPresent
+    ViewProgress.checkStatusExists(List(REPAYMENT_APPROVED, INITIAL))
+    ViewProgress.checkStatusNotPresent(List(CLAIM_QUERIED, SENT_FOR_RISKING, REPAYMENT_ADJUSTED, ADJUSMENT_TO_TAX_DUE))
+    ViewProgress.checkStatusNotPresent(List(REPAYMENT_APPROVED), completed = true)
+    ViewProgress.checkMainMessage("Your repayment has been approved")
+    ViewProgress.payUrl(expectedValue = false)
+    ViewProgress.historyUrl(expectedValue = false)
+    ViewProgress.assertWebchatLinkPresent()
+
+    ViewProgress.getProgressTimelineItems shouldBe List(
+      ProgressTimelineItem(
+        "Repayment approved",
+        formattedTodayString,
+        List(
+          "This will reach your repayment bank account in 3 working days. If you recently changed your bank details, we may send the repayment to your previous bank account instead."
+        )
+      ),
+      ProgressTimelineItem(
+        "Checking amount",
+        formattedTodayString,
+        List("We received your return and are now checking the repayment amount we owe you.")
+      )
+    )
+  }
+
+  "id: 6b, REPAYMENT_APPROVED without bank details, bank details change in flight" in {
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_404,
+      status2 = REPAYMENT_APPROVED,
+      inflightBankDetails = true,
+      useBankDetails = false
+    )
+    InProgress.clickViewProgress()
+    ViewProgress.checkAmount("£5.56")
+    ViewProgress.checkEstimatedRepaymentDateNotPresent
+    ViewProgress.checkStatusExists(List(REPAYMENT_APPROVED, INITIAL))
+    ViewProgress.checkStatusNotPresent(List(CLAIM_QUERIED, SENT_FOR_RISKING, REPAYMENT_ADJUSTED, ADJUSMENT_TO_TAX_DUE))
+    ViewProgress.checkStatusNotPresent(List(REPAYMENT_APPROVED), completed = true)
+    ViewProgress.checkMainMessage("Your repayment has been approved")
+    ViewProgress.payUrl(expectedValue = false)
+    ViewProgress.historyUrl(expectedValue = false)
+    ViewProgress.assertWebchatLinkPresent()
+
+    ViewProgress.getProgressTimelineItems shouldBe List(
+      ProgressTimelineItem(
+        "Repayment approved",
+        formattedTodayString,
+        List(
+          "We will send a cheque to your business address. This will reach you in 5 to 6 working days. " +
+            "If you recently added your bank details, we may send the repayment to your bank account or send a cheque to your business address."
+        )
+      ),
+      ProgressTimelineItem(
+        "Checking amount",
+        formattedTodayString,
+        List("We received your return and are now checking the repayment amount we owe you.")
+      )
+    )
+  }
+
+  "id: 6c, REPAYMENT_APPROVED without bank details, address change in flight" in {
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_404,
+      status2 = REPAYMENT_APPROVED,
+      inflightAddress = true,
+      useBankDetails = false
+    )
+    InProgress.clickViewProgress()
+    ViewProgress.checkAmount("£5.56")
+    ViewProgress.checkEstimatedRepaymentDateNotPresent
+    ViewProgress.checkStatusExists(List(REPAYMENT_APPROVED, INITIAL))
+    ViewProgress.checkStatusNotPresent(List(CLAIM_QUERIED, SENT_FOR_RISKING, REPAYMENT_ADJUSTED, ADJUSMENT_TO_TAX_DUE))
+    ViewProgress.checkStatusNotPresent(List(REPAYMENT_APPROVED), completed = true)
+    ViewProgress.checkMainMessage("Your repayment has been approved")
+    ViewProgress.payUrl(expectedValue = false)
+    ViewProgress.historyUrl(expectedValue = false)
+    ViewProgress.assertWebchatLinkPresent()
+
+    ViewProgress.getProgressTimelineItems shouldBe List(
+      ProgressTimelineItem(
+        "Repayment approved",
+        formattedTodayString,
+        List(
+          "We will send a cheque to your business address. This will reach you in 5 to 6 working days. " +
+            "If you recently changed your business address, we may send a cheque to your previous business address."
+        )
+      ),
+      ProgressTimelineItem(
+        "Checking amount",
+        formattedTodayString,
+        List("We received your return and are now checking the repayment amount we owe you.")
+      )
+    )
+  }
+
+  "id: 6d, REPAYMENT_APPROVED without bank details, no changes in flight" in {
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_404,
+      status2 = REPAYMENT_APPROVED,
+      useBankDetails = false
+    )
+    InProgress.clickViewProgress()
+    ViewProgress.checkAmount("£5.56")
+    ViewProgress.checkEstimatedRepaymentDateNotPresent
+    ViewProgress.checkStatusExists(List(REPAYMENT_APPROVED, INITIAL))
+    ViewProgress.checkStatusNotPresent(List(CLAIM_QUERIED, SENT_FOR_RISKING, REPAYMENT_ADJUSTED, ADJUSMENT_TO_TAX_DUE))
+    ViewProgress.checkStatusNotPresent(List(REPAYMENT_APPROVED), completed = true)
+    ViewProgress.checkMainMessage("Your repayment has been approved")
+    ViewProgress.payUrl(expectedValue = false)
+    ViewProgress.historyUrl(expectedValue = false)
+    ViewProgress.assertWebchatLinkPresent()
+
+    ViewProgress.getProgressTimelineItems shouldBe List(
+      ProgressTimelineItem(
+        "Repayment approved",
+        formattedTodayString,
+        List(
+          "We will send a cheque to your business address. This will reach you in 5 to 6 working days."
+        )
       ),
       ProgressTimelineItem(
         "Checking amount",
@@ -288,11 +590,102 @@ class ViewProgressSpec extends BrowserSpec:
     )
   }
 
+  "id: 7, REPAYMENT_ADJUSTED AND Credit Charge Exists, outgoingPaymentMethod = BACS" in {
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_credit,
+      status2 = REPAYMENT_ADJUSTED,
+      outgoingPaymentMethod = Some("BACS Payment out")
+    )
+    InProgress.clickViewProgress()
+    ViewProgress.checkAmount("£6.56")
+    ViewProgress.checkEstimatedRepaymentDateNotPresent
+    ViewProgress.checkStatusExists(List(REPAYMENT_ADJUSTED, INITIAL))
+    ViewProgress.checkStatusExists(List(REPAYMENT_ADJUSTED), completed = true)
+    ViewProgress.checkStatusNotPresent(List(CLAIM_QUERIED, SENT_FOR_RISKING, REPAYMENT_APPROVED, ADJUSMENT_TO_TAX_DUE))
+    ViewProgress.checkMainMessage("Your repayment is complete")
+    ViewProgress.payUrl(expectedValue = false)
+    ViewProgress.historyUrl(expectedValue = true) // <-
+    ViewProgress.assertWebchatLinkPresent()
+
+    ViewProgress.getProgressTimelineItems shouldBe List(
+      ProgressTimelineItem(
+        "Repayment complete",
+        "01 Mar 2018",
+        List(
+          "We sent an adjusted payment of £6.56 to your repayment bank account:",
+          "Name: Account holder",
+          "Account number: ****2222",
+          "Sort code: 66 77 88."
+        )
+      ),
+      ProgressTimelineItem(
+        "Repayment amount changed",
+        formattedTodayString,
+        List(
+          "You claimed £5.56. We calculated this amount was incorrect so we will repay you £6.56. This will reach your " +
+            "repayment bank account in 3 working days. We sent you a letter explaining why we changed your amount.",
+          "If you do not receive a letter in the next 7 days, check your VAT payments history."
+        )
+      ),
+      ProgressTimelineItem(
+        "Checking amount",
+        formattedTodayString,
+        List("We received your return and are now checking the repayment amount we owe you.")
+      )
+    )
+  }
+
+  "id: 7, REPAYMENT_ADJUSTED AND Credit Charge Exists, outgoingPaymentMethod = payable order" in {
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_credit,
+      status2 = REPAYMENT_ADJUSTED,
+      outgoingPaymentMethod = Some("Payable Order Repayment")
+    )
+    InProgress.clickViewProgress()
+    ViewProgress.checkAmount("£6.56")
+    ViewProgress.checkEstimatedRepaymentDateNotPresent
+    ViewProgress.checkStatusExists(List(REPAYMENT_ADJUSTED, INITIAL))
+    ViewProgress.checkStatusExists(List(REPAYMENT_ADJUSTED), completed = true)
+    ViewProgress.checkStatusNotPresent(List(CLAIM_QUERIED, SENT_FOR_RISKING, REPAYMENT_APPROVED, ADJUSMENT_TO_TAX_DUE))
+    ViewProgress.checkMainMessage("Your repayment is complete")
+    ViewProgress.payUrl(expectedValue = false)
+    ViewProgress.historyUrl(expectedValue = true) // <-
+    ViewProgress.assertWebchatLinkPresent()
+
+    ViewProgress.getProgressTimelineItems shouldBe List(
+      ProgressTimelineItem(
+        "Repayment complete",
+        "01 Mar 2018",
+        List(
+          "We sent you an adjusted payment of £6.56 as a cheque to",
+          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER."
+        )
+      ),
+      ProgressTimelineItem(
+        "Repayment amount changed",
+        formattedTodayString,
+        List(
+          "You claimed £5.56. We calculated this amount was incorrect so we will repay you £6.56. This will reach your " +
+            "repayment bank account in 3 working days. We sent you a letter explaining why we changed your amount.",
+          "If you do not receive a letter in the next 7 days, check your VAT payments history."
+        )
+      ),
+      ProgressTimelineItem(
+        "Checking amount",
+        formattedTodayString,
+        List("We received your return and are now checking the repayment amount we owe you.")
+      )
+    )
+  }
+
   "id: 7, REPAYMENT_ADJUSTED AND Credit Charge Exists with several dates" in {
     setup(rdsp = 2, periodKey = PeriodKey("18AG"), ft = `ft_twoClearingDates`, status2 = REPAYMENT_ADJUSTED)
     InProgress.clickViewProgress()
     ViewProgress.checkAmount("£6.56")
-    println(webDriver.getPageSource)
     ViewProgress.checkEstimatedRepaymentDateNotPresent
     ViewProgress.checkStatusExists(List(REPAYMENT_ADJUSTED, INITIAL))
     ViewProgress.checkStatusExists(List(REPAYMENT_ADJUSTED), completed = true)
@@ -362,7 +755,13 @@ class ViewProgressSpec extends BrowserSpec:
   }
 
   "id: 7, REPAYMENT_ADJUSTED AND Credit Charge Exists AND no bank details" in {
-    setup(rdsp = 2, periodKey = PeriodKey("18AG"), ft = ft_credit, status2 = REPAYMENT_ADJUSTED, useBankDetails = false)
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_credit,
+      status2 = REPAYMENT_ADJUSTED,
+      useBankDetails = false
+    )
     InProgress.clickViewProgress()
     ViewProgress.checkAmount("£6.56")
     ViewProgress.checkEstimatedRepaymentDateNotPresent
@@ -380,7 +779,7 @@ class ViewProgressSpec extends BrowserSpec:
         "01 Mar 2018",
         List(
           "We sent you an adjusted payment of £6.56 as a cheque to",
-          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER\n."
+          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER."
         )
       ),
       ProgressTimelineItem(
@@ -524,7 +923,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "Checking amount",
@@ -534,8 +933,57 @@ class ViewProgressSpec extends BrowserSpec:
     )
   }
 
-  "id: 9, REPAYMENT_APPROVED AND Credit Charge Exists AND no bank details" in {
-    setup(rdsp = 2, periodKey = PeriodKey("18AG"), ft = ft_credit, status2 = REPAYMENT_APPROVED, useBankDetails = false)
+  "id: 9, REPAYMENT_APPROVED AND Credit Charge Exists, outgoingPaymentMethod = BACS" in {
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_credit,
+      status2 = REPAYMENT_APPROVED,
+      outgoingPaymentMethod = Some("BACS Payment out")
+    )
+    InProgress.clickViewProgress()
+    ViewProgress.checkAmount("£5.56")
+    ViewProgress.checkEstimatedRepaymentDateNotPresent
+    ViewProgress.checkStatusExists(List(REPAYMENT_APPROVED, INITIAL))
+    ViewProgress.checkStatusExists(List(REPAYMENT_APPROVED), completed = true)
+    ViewProgress.checkStatusNotPresent(List(CLAIM_QUERIED, SENT_FOR_RISKING, REPAYMENT_ADJUSTED, ADJUSMENT_TO_TAX_DUE))
+    ViewProgress.checkMainMessage("Your repayment is complete")
+    ViewProgress.payUrl(expectedValue = false)
+    ViewProgress.historyUrl(expectedValue = true) // <-
+    ViewProgress.assertWebchatLinkPresent()
+
+    ViewProgress.getProgressTimelineItems shouldBe List(
+      ProgressTimelineItem(
+        "Repayment complete",
+        "01 Mar 2018",
+        List(
+          "We sent a payment of £5.56 to your repayment bank account:",
+          "Name: Account holder",
+          "Account number: ****2222",
+          "Sort code: 66 77 88."
+        )
+      ),
+      ProgressTimelineItem(
+        "Repayment approved",
+        formattedTodayString,
+        List("This will reach your repayment bank account in 3 working days.")
+      ),
+      ProgressTimelineItem(
+        "Checking amount",
+        formattedTodayString,
+        List("We received your return and are now checking the repayment amount we owe you.")
+      )
+    )
+  }
+
+  "id: 9, REPAYMENT_APPROVED AND Credit Charge Exists, outgoingPaymentMethod = payable order" in {
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_credit,
+      status2 = REPAYMENT_APPROVED,
+      outgoingPaymentMethod = Some("Payable Order Repayment")
+    )
     InProgress.clickViewProgress()
     ViewProgress.checkAmount("£5.56")
     ViewProgress.checkEstimatedRepaymentDateNotPresent
@@ -553,16 +1001,55 @@ class ViewProgressSpec extends BrowserSpec:
         "01 Mar 2018",
         List(
           "We sent a payment of £5.56 as a cheque to",
-          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER\n."
+          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER."
+        )
+      ),
+      ProgressTimelineItem(
+        "Repayment approved",
+        formattedTodayString,
+        List("This will reach your repayment bank account in 3 working days.")
+      ),
+      ProgressTimelineItem(
+        "Checking amount",
+        formattedTodayString,
+        List("We received your return and are now checking the repayment amount we owe you.")
+      )
+    )
+  }
+
+  "id: 9, REPAYMENT_APPROVED AND Credit Charge Exists AND no bank details" in {
+    setup(
+      rdsp = 2,
+      periodKey = PeriodKey("18AG"),
+      ft = ft_credit,
+      status2 = REPAYMENT_APPROVED,
+      useBankDetails = false
+    )
+    InProgress.clickViewProgress()
+    ViewProgress.checkAmount("£5.56")
+    ViewProgress.checkEstimatedRepaymentDateNotPresent
+    ViewProgress.checkStatusExists(List(REPAYMENT_APPROVED, INITIAL))
+    ViewProgress.checkStatusExists(List(REPAYMENT_APPROVED), completed = true)
+    ViewProgress.checkStatusNotPresent(List(CLAIM_QUERIED, SENT_FOR_RISKING, REPAYMENT_ADJUSTED, ADJUSMENT_TO_TAX_DUE))
+    ViewProgress.checkMainMessage("Your repayment is complete")
+    ViewProgress.payUrl(expectedValue = false)
+    ViewProgress.historyUrl(expectedValue = true) // <-
+    ViewProgress.assertWebchatLinkPresent()
+
+    ViewProgress.getProgressTimelineItems shouldBe List(
+      ProgressTimelineItem(
+        "Repayment complete",
+        "01 Mar 2018",
+        List(
+          "We sent a payment of £5.56 as a cheque to",
+          "VAT PPOB Line1\nVAT PPOB Line2\nVAT PPOB Line3\nVAT PPOB Line4\nTF3 4ER."
         )
       ),
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
         List(
-          "We will send a cheque to your business address. This will reach you in 5 to 6 working days. We sent you a " +
-            "letter explaining why we changed your amount.",
-          "If you do not receive a letter in the next few days, check your VAT payments history."
+          "We will send a cheque to your business address. This will reach you in 5 to 6 working days."
         )
       ),
       ProgressTimelineItem(
@@ -590,7 +1077,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "Checking amount",
@@ -627,7 +1114,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         "24 Oct 2019",
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "Sending for further checks",
@@ -769,7 +1256,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "You must submit your latest VAT return",
@@ -823,7 +1310,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         "24 Oct 2019",
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "Sending for further checks",
@@ -890,7 +1377,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "Sending for further checks",
@@ -909,16 +1396,19 @@ class ViewProgressSpec extends BrowserSpec:
   }
 
   private def setup(
-    useBankDetails:   Boolean = true,
-    inPast:           Boolean = false,
-    status1:          RiskingStatus = INITIAL,
-    status2:          RiskingStatus = CLAIM_QUERIED,
-    status3:          RiskingStatus = REPAYMENT_ADJUSTED,
-    status4:          RiskingStatus = REPAYMENT_APPROVED,
-    rdsp:             Int,
-    periodKey:        PeriodKey,
-    ft:               Int,
-    periodKeyBackend: PeriodKey = PeriodKey("18AG")
+    useBankDetails:        Boolean = true,
+    inPast:                Boolean = false,
+    status1:               RiskingStatus = INITIAL,
+    status2:               RiskingStatus = CLAIM_QUERIED,
+    status3:               RiskingStatus = REPAYMENT_ADJUSTED,
+    status4:               RiskingStatus = REPAYMENT_APPROVED,
+    rdsp:                  Int,
+    periodKey:             PeriodKey,
+    ft:                    Int,
+    periodKeyBackend:      PeriodKey = PeriodKey("18AG"),
+    inflightBankDetails:   Boolean = false,
+    inflightAddress:       Boolean = false,
+    outgoingPaymentMethod: Option[String] = None
   ): Unit =
     VatRepaymentTrackerBackendWireMockResponses.storeOk()
     AuditWireMockResponses.auditIsAvailable
@@ -927,8 +1417,13 @@ class ViewProgressSpec extends BrowserSpec:
       vrn = vrn,
       enrolment = EnrolmentKeys.mtdVatEnrolmentKey
     )
-    if useBankDetails then PaymentsOrchestratorStub.customerDataOkWithBankDetails(vrn)
-    else PaymentsOrchestratorStub.customerDataOkWithoutBankDetails(vrn)
+    if (useBankDetails)
+      PaymentsOrchestratorStub.customerDataOkWithBankDetails(
+        vrn,
+        inflightBankDetails = inflightBankDetails,
+        inflightAddress = inflightAddress
+      )
+    else PaymentsOrchestratorStub.customerDataOkWithoutBankDetails(vrn, inflightBankDetails, inflightAddress)
 
     val date = if inPast then LocalDate.now().minusDays(50).toString else LocalDate.now().toString
 
@@ -956,7 +1451,8 @@ class ViewProgressSpec extends BrowserSpec:
 
     ft match
       case `ft_404`              => PaymentsOrchestratorStub.financialsNotFound(vrn)
-      case `ft_credit`           => PaymentsOrchestratorStub.financialsOkCredit(vrn)
+      case `ft_credit`           =>
+        PaymentsOrchestratorStub.financialsOkCredit(vrn, outgoingPaymentMethod = outgoingPaymentMethod)
       case `ft_noClearingDate`   => PaymentsOrchestratorStub.financialsOkCreditNoClearingDate(vrn)
       case `ft_twoClearingDates` => PaymentsOrchestratorStub.financialsOkCreditTwoClearingDates(vrn)
       case `ft_emptyItemsArray`  => PaymentsOrchestratorStub.financialsOkCreditEmptyItemsArray(vrn)

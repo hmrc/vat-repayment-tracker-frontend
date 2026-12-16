@@ -108,7 +108,7 @@ class VrtService @Inject() (
       if !outDatedPredicate(rd, financialData)
     yield
       val transactionForPeriodKey = desFormatter.getTransactionWithPeriodKey(financialData, PeriodKey(rd.periodKey))
-      val clearingDate            = desFormatter.getClearingDate(transactionForPeriodKey)
+      val (clearingDate, _)       = desFormatter.getClearingDateWithOutgoingPaymentMethod(transactionForPeriodKey)
 
       RepaymentData(
         period = periodFormatter.formatPeriodKey(rd.periodKey),

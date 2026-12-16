@@ -66,15 +66,14 @@ class DesFormatter @Inject() (addressFormater: AddressFormatter):
 
     transactionIterable.flatten
 
-  def getClearingDate(maybeTransaction: Option[Transaction]): Option[LocalDate] =
-    maybeTransaction.flatMap: transaction =>
-      transaction.items.flatMap: items =>
-        items
-          .map(_.clearingDate)
-          .collect { case Some(date) =>
-            date
-          }
-          .maxOption
+  def getClearingDateWithOutgoingPaymentMethod(
+    maybeTransaction: Option[Transaction]
+  ): (Option[LocalDate], Option[String]) = {
+    val item =
+      maybeTransaction.flatMap(_.items.flatMap(_.maxByOption(_.clearingDate)))
+
+    (item.flatMap(_.clearingDate), item.flatMap(_.outgoingPaymentMethod))
+  }
 
   private def financialTransactionsPredicate(
     transaction: Transaction,

@@ -39,14 +39,12 @@ object InProgressCompleted extends CommonDetail:
     ) shouldBe result
 
   def checktabs(using WebDriver): Assertion =
-
     idPresent("completed-exist") shouldBe true
     idPresent("inprogress-exist") shouldBe true
     idPresent("completed-none") shouldBe false
     idPresent("inprogress-none") shouldBe false
 
   def checktabsInPast(using WebDriver): Assertion =
-
     idPresent("completed-exist") shouldBe false
     idPresent("inprogress-exist") shouldBe true
     idPresent("completed-none") shouldBe true
