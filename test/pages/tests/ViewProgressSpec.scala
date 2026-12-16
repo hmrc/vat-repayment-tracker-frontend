@@ -395,7 +395,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "Checking amount",
@@ -429,7 +429,7 @@ class ViewProgressSpec extends BrowserSpec:
         "Repayment approved",
         formattedTodayString,
         List(
-          "This will reach your repayment bank account in 3 workings days. If you recently changed your bank details, we may send the repayment to your previous bank account instead."
+          "This will reach your repayment bank account in 3 working days. If you recently changed your bank details, we may send the repayment to your previous bank account instead."
         )
       ),
       ProgressTimelineItem(
@@ -929,7 +929,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "Checking amount",
@@ -972,7 +972,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "Checking amount",
@@ -1013,7 +1013,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "Checking amount",
@@ -1085,7 +1085,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "Checking amount",
@@ -1122,7 +1122,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         "24 Oct 2019",
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "Sending for further checks",
@@ -1264,7 +1264,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "You must submit your latest VAT return",
@@ -1318,7 +1318,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         "24 Oct 2019",
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "Sending for further checks",
@@ -1385,7 +1385,7 @@ class ViewProgressSpec extends BrowserSpec:
       ProgressTimelineItem(
         "Repayment approved",
         formattedTodayString,
-        List("This will reach your repayment bank account in 3 workings days.")
+        List("This will reach your repayment bank account in 3 working days.")
       ),
       ProgressTimelineItem(
         "Sending for further checks",
